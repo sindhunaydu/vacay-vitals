@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vacay Vitals"
+  short_description: "Check entry rules, weather, health, sights and food"
+  default_prompt: "Use $vacay-vitals to plan a week in Lisbon in early May on a Canadian passport."
