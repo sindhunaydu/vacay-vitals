@@ -48,7 +48,10 @@ class PackageTests(unittest.TestCase):
             expected = {
                 f"{NAME}/SKILL.md": SOURCE / "SKILL.md",
                 f"{NAME}/agents/openai.yaml": SOURCE / "agents/openai.yaml",
+                f"{NAME}/references/sources.md": SOURCE / "references/sources.md",
+                f"{NAME}/assets/logo.png": SOURCE / "assets/logo.png",
                 f"{NAME}/LICENSE": ROOT / "LICENSE",
+                f"{NAME}/VERSION": ROOT / "VERSION",
             }
             self.assertCountEqual(archive.namelist(), expected)
             for member, path in expected.items():

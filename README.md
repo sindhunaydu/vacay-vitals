@@ -1,20 +1,39 @@
+<p align="center"><img src="docs/logo.png" alt="Lime carry-on wearing sunglasses" width="130"></p>
+
 # Vacay Vitals
 
-**Is this the right place, at the right time, for your passport?**
+**Know before you go.** An open-source skill for ChatGPT and Claude that helps you decide where to go, when to visit and what to check before paying for the trip.
 
-Vacay Vitals is an open-source travel skill for ChatGPT and Claude. Give it a city or country, rough dates, and the passport each person will travel on. It looks up what could change your plans, then suggests what to see and eat.
+[**Download the skill**](https://github.com/sindhunaydu/vacay-vitals/raw/refs/heads/main/dist/vacay-vitals.zip) · [Build a prompt](https://sindhunaydu.github.io/vacay-vitals/) · [Read examples](docs/examples.md) · [Releases](https://github.com/sindhunaydu/vacay-vitals/releases)
 
-[**Download the skill**](https://github.com/sindhunaydu/vacay-vitals/raw/refs/heads/main/dist/vacay-vitals.zip) · [Read the instructions](skills/vacay-vitals/SKILL.md) · [Try the scenarios](tests/scenarios.md)
+> @vacay-vitals compare Bali, Phuket and the Maldives in early September. Six nights, two Indian passports, leaving from Mumbai. USD 5,000 total including flights. We want to snorkel and avoid long transfers.
 
-## Try it
+The skill compares the same trip in three places. It checks entry for both travelers, separates seasonal risk from active warnings, and flags missing costs such as resort transfers. Change one detail in a follow-up to see how the recommendation changes.
 
-> @vacay-vitals Kyoto for a week in early April 2027. Canadian passport. I like quiet gardens and street food.
+## Eight ways to start
 
-Or give it a decision to help with.
+Select the skill and type a mode followed by your question, or just ask naturally. These are prompts for the assistant. They work without installing a command-line tool.
 
-> We're going from Boston to Québec City for six days in September. I have a Brazilian passport and a valid US visitor visa. Does it matter if we fly or drive?
+| Mode | Try saying | What you get |
+| --- | --- | --- |
+| **standard** | Kyoto in April for a week. Canadian passports. We’re vegetarian. | A readiness table, practical details, 2–5 sights and two local foods. |
+| **quick** | I have 30 seconds. Is September a good time for San Juan? | Main trade-off, one highlight and the first action. |
+| **compare** | Lisbon or Porto in October with a wheelchair? | Side-by-side costs, access, timing, paperwork and what could flip the choice. |
+| **discover** | Find warm beach trips within eight hours nonstop from San Francisco. USD 4,000 for two. | Up to five ranked matches and a clear explanation when a limit rules them out. |
+| **budget** | Six nights in Seoul for three in two rooms. Compare comfort levels in CAD. | Daily ranges, party totals and a list of missing costs. |
+| **visa** | Boston to Québec City on a Brazilian passport with a US visitor visa. Drive or fly? | Entry, connections and return checks by traveler and route. |
+| **checklist** | Flying to Nairobi via Addis Ababa in seven weeks from Toronto. Canadian passport. | A dated list with the earliest deadlines first. |
+| **best-time** | Move Kyoto from March 23–29 two weeks later. Would the gardens be quieter? | Same-length windows compared for weather, holidays, crowds and likely cost. |
 
-In the second example, the brief should check the rules for each mode of arrival before suggesting what to do in town. If you only know the country, it can compare a few possible bases. If you only know the month, that's enough to start.
+Start with a city, country or wish list. Rough dates are fine. Mention passport countries and any relevant visas or residence permits for each person. Add the departure city, party size, rooms, budget, currency, airfare inclusion and constraints when they matter. A must-have like step-free transit changes which places qualify.
+
+## Inside a full brief
+
+- **Readiness** covers entry, temperature ranges, seasonal hazards, elevation, air quality, vaccinations and medication to discuss, daily costs, crowd levels, holidays and government advisories.
+- **Practicalities** include water and food safety, payments, tipping, transport, accessibility, local laws including LGBTQ+ considerations, language, etiquette, time difference, plugs, voltage and mobile data.
+- **The fun part** pairs local sights and specialties with your interests, pace and dietary preferences. If different dates could help, the brief suggests another window.
+
+Each readiness row separates the decision (**Fits**, **Plan ahead**, **Blocker**, **Unknown**) from its evidence (**Official**, **Estimate**, **Unverified**, **Conflict**). A confirmed requirement can still be a blocker. The [source directory](skills/vacay-vitals/references/sources.md) provides a starting point for 20 countries and a research method for other destinations. The skill looks up rules when you ask.
 
 ## Install
 
@@ -29,20 +48,6 @@ Download **vacay-vitals.zip** using the link above. GitHub's green Code button d
 
 Turn on web search for up-to-date checks. The skill consists of instructions. It needs no API key, server, browser extension or paid travel-data feed. Your chat provider's own access rules still apply.
 
-## What you get
-
-The brief starts with the biggest thing to resolve before spending money and ends with a short checklist.
-
-| What you'll learn | What the skill looks for |
-| --- | --- |
-| Can everyone enter? | Passport-specific visa rules, electronic authorizations, stay limits, exemptions and known transit or return requirements. |
-| What should I pack? | Daily lows and highs in °C and °F, rain and humidity. Forecasts only for dates the provider covers. |
-| Could the season disrupt plans? | Local hurricane, tornado, flood, heat, snow or wildfire patterns, with active warnings identified separately. |
-| What about altitude and air? | Sleeping elevation in meters and feet, local pollution patterns and a dated air-quality reading when relevant and available. |
-| Should I visit a travel clinic? | Mandatory vaccine certificates, recommended vaccines and preventive medication to discuss with a clinician. |
-| What's worth seeing? | Two to five popular places that fit the route, season and time available. |
-| What should I order? | Two local specialties, including ingredients and dietary considerations. |
-
 ## Trust and privacy
 
 The skill asks the assistant to check primary sources and link them beside the claims. When it cannot verify something, it should say what remains open and where to check. A forecast cannot tell you what will happen months from now. A seasonal risk alone cannot tell you a storm will hit your trip.
@@ -53,9 +58,9 @@ Share the passport country and any relevant document type and validity. Leave ou
 
 ## Contribute
 
-[The skill](skills/vacay-vitals/SKILL.md) follows the [Agent Skills format](https://agentskills.io/specification). Keep rules and observations out of the code so the assistant checks them at trip time. If a brief misses something, add a fictional prompt and expected behavior to [the scenarios](tests/scenarios.md).
+Read the [contribution guide](CONTRIBUTING.md) and [skill instructions](skills/vacay-vitals/SKILL.md). You can add an official source, try a [scenario](tests/scenarios.md), or improve the [landing page](docs/index.html). The package follows the [Agent Skills format](https://agentskills.io/specification).
 
-Use Python 3.9+ from the project root to rebuild the checked-in download and run the checks. No third-party packages are required.
+Run the following from the repository root with Python 3.9 or later. The build uses the standard library.
 
 ```sh
 python3 tools/build.py
@@ -63,6 +68,6 @@ python3 tools/build.py --check
 python3 -m unittest discover -s tests -v
 ```
 
-The build includes only the instructions, optional OpenAI display metadata and license. Commit the rebuilt ZIP with any source changes. Tests check the file structure and that the download matches the source. Run the scenarios in a fresh chat to evaluate actual responses.
+[GitHub Actions](https://github.com/sindhunaydu/vacay-vitals/actions) checks the packaged files and test data, rebuilds the ZIP and publishes versioned downloads when the version changes on main. Real conversations still need review in each app.
 
 [MIT license](LICENSE)

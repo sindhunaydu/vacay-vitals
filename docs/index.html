@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A free, open-source skill for ChatGPT and Claude. Compare vacation destinations, check visas, estimate costs and choose when to go.">
+  <meta name="theme-color" content="#fffaf2">
+  <meta name="referrer" content="no-referrer">
+  <title>Vacay Vitals — Know before you go.</title>
+  <link rel="icon" href="./logo.png" type="image/png">
+  <style>
+    :root {
+      --cream: #fffaf2;
+      --paper: #ffffff;
+      --ink: #1e1436;
+      --deep: #4325d2;
+      --lime: #c7ff46;
+      --violet: #5638fa;
+      --line: #cdc6dc;
+      --coral: #ff654a;
+      --display: "Arial Black", "Avenir Next", system-ui, sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+    * { box-sizing: border-box }
+    [hidden] { display: none !important }
+    html { scroll-padding-top: 2rem }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font: 1rem/1.55 system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p { margin: 0 }
+    h1, h2 { font-family: var(--display); font-weight: 900; line-height: 1; letter-spacing: -.065em }
+    h2 { font-size: clamp(2.3rem, 4.6vw, 4rem) }
+    h3 { font-size: 1.3rem; line-height: 1.3; letter-spacing: -.025em }
+    a { color: inherit; text-underline-offset: .24em; text-decoration-thickness: .08em }
+    a:hover { text-decoration-thickness: .14em }
+    a:focus-visible, button:focus-visible, textarea:focus-visible, input:focus-visible + span {
+      outline: 3px solid var(--deep);
+      outline-offset: 4px;
+    }
+    button, textarea { font: inherit; color: inherit }
+    button, label[for], .mode { cursor: pointer }
+    svg { flex-shrink: 0; display: block }
+    .wrap { width: min(74rem, 91%); margin-inline: auto }
+    .row { display: flex; align-items: center; gap: 1rem; justify-content: space-between }
+    .skip { position: fixed; top: -10rem; left: 1rem; padding: 1rem; background: white; z-index: 2 }
+    .skip:focus { top: 1rem }
+    header { padding-block: 1rem; border-bottom: 2px solid var(--ink) }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; font-family: var(--display); font-size: 1.6rem; letter-spacing: -.065em; font-weight: 900; text-decoration: none }
+    .brand img { width: 3.5rem; height: 3.5rem }
+    nav { display: flex; gap: clamp(1rem, 3vw, 2.75rem); font-size: .96rem; font-weight: 700 }
+    nav a { text-decoration: none; padding-block: .75rem }
+    nav a:hover { text-decoration: underline }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      gap: 5%;
+      align-items: center;
+      padding-block: clamp(3rem, 6.5vw, 6rem);
+    }
+    .eyebrow {
+      font: bold .8rem/1.4 var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--violet);
+    }
+    .eyebrow::before { content: "✳"; font-size: 1.4em; vertical-align: middle; margin-right: .5rem }
+    h1 { font-size: clamp(4rem, 6.85vw, 5.8rem); line-height: .98; letter-spacing: -.075em; margin: .2em 0 .35em }
+    h1 em { position: relative; color: var(--violet); white-space: nowrap }
+    h1 em::after {
+      content: "";
+      position: absolute;
+      bottom: .06em;
+      left: 0;
+      right: -.03em;
+      height: .26em;
+      transform: rotate(-3deg);
+      background: var(--lime);
+      z-index: -1;
+    }
+    .title-end { display: flex; align-items: center; gap: .34em }
+    .mascot { width: 1.4em; height: 1.4em; object-fit: contain; transform: rotate(5deg) }
+    h1 em span { color: var(--coral) }
+    .lead { font-size: clamp(1.08rem, 1.6vw, 1.28rem); max-width: 39ch; line-height: 1.5; color: #433860 }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.55rem; margin-top: 2rem }
+    .actions a { font-weight: 700 }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .65rem;
+      background: var(--lime);
+      color: var(--ink);
+      font-weight: 750;
+      padding: .95rem 1.35rem;
+      border: 2px solid var(--ink);
+      box-shadow: .18rem .2rem 0 var(--ink);
+      border-radius: 3rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #d8ff86 }
+    .btn.copy { background: var(--violet); color: white; padding: .76rem 1.05rem; font-size: .92rem }
+    .btn.copy:hover { background: var(--deep) }
+    .note { color: #594d70; font-size: .88rem; margin-top: 1rem }
+    /* The example doubles as an editable boarding pass. */
+    .pass {
+      position: relative;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 1.35rem;
+      box-shadow: .45rem .45rem 0 var(--ink);
+      margin-right: .45rem;
+      min-width: 0;
+    }
+    .pass-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      background: var(--violet);
+      color: var(--paper);
+      border-bottom: 2px solid var(--ink);
+      padding: 1rem 1.5rem;
+      border-radius: 1.2rem 1.2rem 0 0;
+    }
+    .pass-top h2 { font: 800 1.45rem/1.2 var(--display); letter-spacing: -.05em }
+    .flight { width: 40%; max-width: 10rem; height: auto }
+    .pass-body { padding: 1.4rem 1.5rem 1.2rem }
+    fieldset { margin: 0 0 1.25rem; padding: 0; border: 0; min-inline-size: 0 }
+    legend, .prompt-label { display: block; padding: 0; font-size: .9rem; font-weight: 700; margin-bottom: .65rem }
+    .modes { display: grid; gap: .44rem; grid-template-columns: repeat(4, minmax(0, 1fr)) }
+    .mode { position: relative }
+    .mode input { position: absolute; opacity: 0; width: 1px; height: 1px }
+    .mode span {
+      display: grid;
+      place-content: center;
+      text-align: center;
+      min-height: 2.8rem;
+      padding-inline: .25rem;
+      font-size: .88rem;
+      font-weight: 600;
+      border: 1px solid #ada4bf;
+      border-radius: .6rem;
+    }
+    .mode:hover span { border-color: var(--deep); background: #f2edff }
+    .mode input:checked + span { background: var(--lime); color: var(--ink); border-color: var(--ink); box-shadow: 1px 2px 0 var(--ink); font-weight: 750 }
+    textarea {
+      width: 100%;
+      display: block;
+      padding: .9rem 1rem;
+      line-height: 1.5;
+      min-height: 7.75rem;
+      border: 1px solid #b5acce;
+      background: #f6f3ff;
+      border-radius: .65rem;
+      resize: vertical;
+    }
+    .stub { border-top: 2px dashed var(--line); padding: 1.2rem 1.5rem; font-size: .86rem }
+    .stub p { max-width: 32ch }
+    .inside { padding-block: clamp(3rem, 6vw, 5rem); background: var(--violet); color: white; border-block: 2px solid var(--ink) }
+    .inside .row { flex-wrap: wrap }
+    .inside a { font-weight: 650; color: var(--lime) }
+    .inside a:focus-visible { outline-color: var(--lime) }
+    .columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.2rem, 4.5vw, 4rem); margin-top: 2.4rem }
+    .columns h3 { margin-bottom: .7rem }
+    .columns p { color: #fff }
+    .columns article { padding-top: 1.25rem; border-top: 1px solid #a89aff }
+    .columns span {
+      display: block;
+      width: fit-content;
+      padding: .27em .6em;
+      background: var(--lime);
+      color: var(--ink);
+      border-radius: 2em;
+      border: 2px solid var(--ink);
+      font: bold .92rem/1.2 var(--mono);
+      margin-bottom: .9rem;
+      transform: rotate(-6deg);
+    }
+    .columns article:nth-child(2) span { background: var(--coral); transform: rotate(5deg) }
+    #install { padding-block: clamp(3rem, 7vw, 6rem) }
+    #install h2 { margin-block: .8rem 1.25rem }
+    .install-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 7%; margin-block: 2rem }
+    .install-grid h3 { font-size: 1.55rem; border-bottom: 1px solid var(--line); padding-bottom: .8rem }
+    ol { padding-left: 1.3em; margin-block: 1rem }
+    li { padding-left: .35rem; margin-bottom: .65rem }
+    li::marker { font-weight: bold; color: var(--violet) }
+    code { font-family: var(--mono); font-size: .92em }
+    .fallback { border-left: 5px solid var(--coral); padding: 1.1rem 1.3rem; background: #ffede8 }
+    footer { border-top: 1px solid var(--line); padding-block: 1.4rem 2.2rem; font-size: .9rem }
+    footer .row { flex-wrap: wrap }
+    @media (max-width: 66rem) and (min-width: 55.01rem) {
+      .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 4% }
+      h1 { font-size: 6.2vw }
+      .pass-body { padding-inline: 1rem }
+      .mode span { font-size: .82rem }
+    }
+    @media (max-width: 55rem) {
+      .hero { grid-template-columns: 1fr; gap: 2.65rem }
+      .hero, .inside .wrap, #install { max-width: 38rem }
+      h1 { font-size: clamp(2.5rem, 14.4vw, 5.9rem) }
+      .columns, .install-grid { grid-template-columns: 1fr }
+      .columns { margin-top: 1.6rem }
+      .columns span { display: inline-block; margin-right: .7rem }
+      .columns h3 { display: inline }
+      .columns p { margin-top: .65rem }
+    }
+    @media (max-width: 37rem) {
+      nav a:first-child { display: none }
+      header { padding-block: .75rem }
+      .brand { font-size: 1.2rem; gap: .45rem }
+      .brand img { width: 2.55rem; height: 2.55rem }
+      nav { gap: .75rem; font-size: .83rem }
+      .hero { padding-block: 2.6rem 3rem }
+      .actions { gap: 1rem; font-size: .92rem; margin-top: 1.5rem }
+      .btn { padding-inline: 1rem }
+      .pass-top, .pass-body, .stub { padding-inline: 1rem }
+      .pass-top h2 { font-size: 1.12rem }
+      .modes { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+      .stub { flex-wrap: wrap; gap: .8rem }
+      .stub p { max-width: none }
+      .btn.copy { width: 100% }
+    }
+    @media (max-width: 23rem) {
+      .brand img { width: 2rem; height: 2rem }
+      nav a:last-child { display: none }
+      .pass-top svg { width: 32% }
+    }
+    @media (forced-colors: active) {
+      .mode input:checked + span { border: 3px solid Highlight; text-decoration: underline }
+      .btn { border: 1px solid ButtonText }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap row">
+      <a class="brand" href="./"><img src="./logo.png" width="56" height="56" alt="">Vacay Vitals</a>
+      <nav aria-label="Main">
+        <a href="#brief">What you get</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/sindhunaydu/vacay-vitals">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">For ChatGPT &amp; Claude</p>
+        <h1 id="title">Know before <span class="title-end"><em>you go<span>.</span></em><img class="mascot" src="./logo.png" alt="" width="140" height="140"></span></h1>
+        <p class="lead">April in Kyoto or a week in Seoul? Share rough dates and your passport country. Compare costs, crowds and entry rules before you book.</p>
+        <div class="actions">
+          <a class="btn" href="https://github.com/sindhunaydu/vacay-vitals/raw/refs/heads/main/dist/vacay-vitals.zip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+            </svg>
+            Download skill
+          </a>
+          <a href="#install">How to install ↓</a>
+        </div>
+        <p class="note">Free ZIP · Open source · No API key required</p>
+      </div>
+      <section class="pass" aria-labelledby="pass-title">
+        <div class="pass-top">
+          <h2 id="pass-title">Build a prompt</h2>
+          <svg class="flight" aria-hidden="true" viewBox="0 0 162 42" fill="none">
+            <circle cx="5" cy="31" r="4" stroke="#c7ff46" stroke-width="2"/>
+            <path d="M12 30C24 29 42 2 59 14C73 24 48 40 48 25S82 4 102 14" stroke="#fffaf2" stroke-width="2" stroke-dasharray="4 5"/>
+            <path d="M106 15l11 1 14-12 5 1-8 14 14 5 5-5 3 1-4 8-9 3-2-2 3-3-13-3-12 13-5-1 7-15-10-2z" fill="#c7ff46"/>
+          </svg>
+        </div>
+        <div class="pass-body">
+          <fieldset id="chooser" hidden>
+            <legend>Choose a mode</legend>
+            <div class="modes">
+              <label class="mode"><input type="radio" name="mode" value="standard" checked><span>Full brief</span></label>
+              <label class="mode"><input type="radio" name="mode" value="quick"><span>Quick</span></label>
+              <label class="mode"><input type="radio" name="mode" value="compare"><span>Compare</span></label>
+              <label class="mode"><input type="radio" name="mode" value="discover"><span>Discover</span></label>
+              <label class="mode"><input type="radio" name="mode" value="budget"><span>Budget</span></label>
+              <label class="mode"><input type="radio" name="mode" value="visa"><span>Visa</span></label>
+              <label class="mode"><input type="radio" name="mode" value="checklist"><span>Checklist</span></label>
+              <label class="mode"><input type="radio" name="mode" value="best-time"><span>Best time</span></label>
+            </div>
+          </fieldset>
+          <label class="prompt-label" for="prompt">Edit the example to fit your trip</label>
+          <textarea id="prompt" autocomplete="off" spellcheck="false" rows="5" aria-describedby="privacy">Use Vacay Vitals in standard mode for a week in Kyoto in early April. Two Canadian passports. We love quiet gardens and street food. Would moving our trip two weeks help us avoid crowds?</textarea>
+          <p class="note" id="privacy">Edits stay on this page. Leave out document numbers.</p>
+        </div>
+        <div class="stub row">
+          <p id="feedback" role="status">Paste the prompt into ChatGPT or Claude after setup.</p>
+          <button type="button" class="btn copy" id="copy" hidden>Copy prompt</button>
+        </div>
+      </section>
+    </section>
+    <section class="inside" id="brief" aria-labelledby="brief-title">
+      <div class="wrap">
+        <div class="row">
+          <h2 id="brief-title">Inside the brief</h2>
+          <a href="https://github.com/sindhunaydu/vacay-vitals/blob/main/docs/examples.md">Read example reports ↗</a>
+        </div>
+        <div class="columns">
+          <article>
+            <span>01</span>
+            <h3>Can everyone go?</h3>
+            <p>Check entry and transit for each passport, travel advisories and accessibility. See which health documents you need and what to ask a travel clinician.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Is the timing right?</h3>
+            <p>Weigh temperatures, storm seasons, altitude and air quality alongside festivals and crowds. Compare nearby dates before locking in flights.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>What fits your budget?</h3>
+            <p>Estimate the cost of the trip, from hotel nights to local transit. Pick a handful of sights and two local dishes, then work through your departure checklist.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="wrap" id="install" aria-labelledby="install-title">
+      <p class="eyebrow">Get started</p>
+      <h2 id="install-title">Add Vacay Vitals to your chat.</h2>
+      <p>Save the <a href="https://github.com/sindhunaydu/vacay-vitals/raw/refs/heads/main/dist/vacay-vitals.zip">skill ZIP</a> and follow the instructions for your app. Enable web search for current information.</p>
+      <div class="install-grid">
+        <article>
+          <h3>ChatGPT</h3>
+          <ol>
+            <li>In the sidebar, open <strong>Plugins → Skills</strong>.</li>
+            <li>Choose <strong>Add → Upload from your computer</strong> and select the skill package.</li>
+            <li>In a chat, type <code>@</code>, choose <strong>Vacay Vitals</strong> and paste your prompt.</li>
+          </ol>
+          <a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">ChatGPT setup guide ↗</a>
+        </article>
+        <article>
+          <h3>Claude</h3>
+          <ol>
+            <li>Enable <strong>Create and edit files</strong> in Settings → Capabilities.</li>
+            <li>Open <strong>Plugins → Add → Upload plugin</strong>. Select the ZIP and enable the skill.</li>
+            <li>In a chat, type <code>/</code>, choose <strong>Vacay Vitals</strong> and paste your prompt.</li>
+          </ol>
+          <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Claude setup guide ↗</a>
+        </article>
+      </div>
+      <p class="fallback"><strong>No skill menu?</strong> Access depends on your account and workspace. Copy the <a href="https://github.com/sindhunaydu/vacay-vitals/blob/main/skills/vacay-vitals/SKILL.md">skill instructions</a> into a new chat, then add your prompt. This works for that conversation.</p>
+      <p class="note">Vacay Vitals asks your assistant to link sources and flag what it couldn’t verify. Confirm entry rules with official authorities and discuss personal health decisions with a clinician. Your chat provider processes what you send.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap row">
+      <strong>Vacay Vitals</strong>
+      <a href="https://github.com/sindhunaydu/vacay-vitals">View source on GitHub ↗</a>
+      <a href="https://github.com/sindhunaydu/vacay-vitals/blob/main/LICENSE">MIT license</a>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const chooser = document.getElementById('chooser');
+      const prompt = document.getElementById('prompt');
+      const copy = document.getElementById('copy');
+      const status = document.getElementById('feedback');
+      const hint = status.textContent;
+      const drafts = {
+        standard: prompt.defaultValue,
+        quick: "Use Vacay Vitals in quick mode. Give me a 30-second brief on Lisbon for five days in May, traveling from London on a British passport. What might change my plans?",
+        compare: "Use Vacay Vitals to compare Bali, Phuket and the Maldives for seven nights in September. Two Indian passports, flying from Mumbai. Our total budget is USD 5,000 including flights.",
+        discover: "Use Vacay Vitals to discover five warm places for a week in December, within eight hours nonstop from San Francisco. Two US passports, USD 4,000 total including flights. We love snorkeling.",
+        budget: "Use Vacay Vitals in budget mode for six nights in Tokyo in May. Two Australian passport holders flying from Sydney, sharing a midrange hotel room. Show costs in AUD and separate flights.",
+        visa: "Use Vacay Vitals in visa mode. I'm going from Boston to Québec City for six days in September, with a Brazilian passport and valid US visitor visa. What changes if I fly instead of driving?",
+        checklist: "Use Vacay Vitals to make a departure checklist for nine nights in Peru starting June 10 next year. Flying from Toronto to Lima, then Cusco. Two Canadian passports. What needs doing first?",
+        "best-time": "Use Vacay Vitals in best-time mode for a week in Seoul on a French passport. Compare April and October for hiking, mild weather, hotel costs and crowds. I can shift by two weeks."
+      };
+      const selected = () => chooser.querySelector('input:checked').value;
+      prompt.value = drafts[selected()];
+      chooser.hidden = copy.hidden = false;
+      chooser.addEventListener('change', () => {
+        prompt.value = drafts[selected()];
+        prompt.scrollTop = 0;
+        status.textContent = hint;
+      });
+      prompt.addEventListener('input', () => {
+        drafts[selected()] = prompt.value;
+        status.textContent = hint;
+      });
+      copy.addEventListener('click', async () => {
+        const text = prompt.value;
+        if (!text.trim()) {
+          status.textContent = 'Add a trip question first.';
+          prompt.focus();
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(text);
+          if (prompt.value === text) status.textContent = 'Copied! Paste into ChatGPT or Claude.';
+        } catch {
+          if (prompt.value !== text) return;
+          prompt.focus();
+          prompt.select();
+          status.textContent = 'Text selected. Use Copy in your device menu or press Ctrl+C or ⌘C.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

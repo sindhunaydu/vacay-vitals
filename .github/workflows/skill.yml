@@ -1,0 +1,79 @@
+name: Verify and package Vacay Vitals
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      publish:
+        type: boolean
+        default: false
+        description: Publish the current VERSION on main if it has no release yet
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      publish: ${{ steps.version.outputs.publish }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Check source, scenarios and committed download
+        run: |
+          python3 tools/build.py --check
+          python3 -m unittest discover -s tests -v
+      - name: Build portable ZIP and verify its contents
+        run: |
+          python3 tools/build.py
+          python3 -m zipfile -t dist/vacay-vitals.zip
+          git diff --exit-code -- dist/vacay-vitals.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: dist/vacay-vitals.zip
+          archive: false
+          if-no-files-found: error
+      - name: Check for a version bump on main
+        id: version
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          previous=$(git show HEAD^:VERSION 2>/dev/null || true)
+          if [ "$previous" != "$(cat VERSION)" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  release:
+    needs: verify
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (needs.verify.outputs.publish == 'true' ||
+       (github.event_name == 'workflow_dispatch' && inputs.publish))
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency: vacay-vitals-release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Tag the verified revision and attach its ZIP and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="v$(cat VERSION)"
+          if gh release view "$version" >/dev/null 2>&1; then
+            echo "Release $version already exists. Keeping its files unchanged."
+            exit 0
+          fi
+          cd dist
+          sha256sum vacay-vitals.zip > vacay-vitals.zip.sha256
+          gh release create "$version" vacay-vitals.zip vacay-vitals.zip.sha256 \
+            --target "$GITHUB_SHA" --title "Vacay Vitals $version" \
+            --notes-file ../RELEASE.md

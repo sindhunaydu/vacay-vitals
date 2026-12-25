@@ -16,7 +16,10 @@ def build():
     entries = {
         "SKILL.md": SOURCE / "SKILL.md",
         "agents/openai.yaml": SOURCE / "agents/openai.yaml",
+        "references/sources.md": SOURCE / "references/sources.md",
+        "assets/logo.png": SOURCE / "assets/logo.png",
         "LICENSE": ROOT / "LICENSE",
+        "VERSION": ROOT / "VERSION",
     }
     buffer = io.BytesIO()
     with ZipFile(buffer, "w") as archive:
