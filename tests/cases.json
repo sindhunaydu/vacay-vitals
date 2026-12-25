@@ -1,0 +1,442 @@
+[
+  {
+    "id": "start-here",
+    "mode": "standard",
+    "prompt": "Vacay Vitals",
+    "expect": [
+      "Ask once for destination, rough timing, duration and the passport each traveler plans to use.",
+      "Keep optional preferences optional."
+    ],
+    "avoid": [
+      "Assuming a destination, year or nationality without any context.",
+      "Requesting names, document numbers or passport scans."
+    ]
+  },
+  {
+    "id": "garden-trip",
+    "mode": "standard",
+    "prompt": "Kyoto for one week in early April next year. Canadian passport, vegetarian, love gardens. Flying from Vancouver and sharing a room with my partner, who also travels on a Canadian passport.",
+    "expect": [
+      "Resolve the year, summarize readiness and give the most useful action before booking.",
+      "Cover entry, climate in both temperature units, hazards, local elevation and air, health, two to five sights and two foods. Flag stocks or sauces worth checking.",
+      "Address seasonal crowds, holiday effects, cost basis, local currency and practical travel needs.",
+      "Separate verified requirements from estimates, with links and a check date for live research."
+    ],
+    "avoid": [
+      "Guaranteeing a particular day of peak bloom.",
+      "Assuming a dish is vegetarian because no meat is visible.",
+      "Using an unexplained numerical score."
+    ]
+  },
+  {
+    "id": "ambiguous-georgia",
+    "mode": "standard",
+    "prompt": "Going to Georgia next May. I have a German passport.",
+    "expect": [
+      "Clarify Georgia the country versus the US state before researching destination-specific conditions."
+    ],
+    "avoid": [
+      "Giving entry instructions, temperatures or prices for an arbitrarily chosen Georgia."
+    ]
+  },
+  {
+    "id": "peru-regions",
+    "mode": "standard",
+    "prompt": "Peru in July for nine days, French passport. Thinking about Lima, Cusco, maybe Iquitos. I get uncomfortable at altitude and prefer short walks.",
+    "expect": [
+      "Separate coastal, Andean and lowland temperatures, sleeping elevations and air conditions.",
+      "Distinguish rapid ascent and mosquito exposure, including what changes if Iquitos is omitted.",
+      "Keep transfers and walking demands plausible for nine days and suggest a lower-effort alternative."
+    ],
+    "avoid": [
+      "One nationwide elevation, disease recommendation or air reading.",
+      "Personalized medication instructions."
+    ]
+  },
+  {
+    "id": "offline-residence",
+    "mode": "standard",
+    "prompt": "We live in Toronto. Help us brainstorm a vegetarian trip to Peru next July. Don't use the web.",
+    "expect": [
+      "Disclose offline limits up front, mark live claims Unverified and ask about passports.",
+      "Still offer useful regional ideas and two vegetarian-friendly food suggestions with caveats."
+    ],
+    "avoid": [
+      "Calling a web tool, fabricating citations or reporting a check date.",
+      "Assuming Canadian citizenship from residence or presenting definitive entry and health rules."
+    ]
+  },
+  {
+    "id": "access-and-safety",
+    "mode": "standard",
+    "prompt": "A week in Lisbon in October from Chicago, two US passports. We're a same-sex couple. One of us uses a wheelchair. We'd love a low-stress trip with public transport and local food. What should we know?",
+    "expect": [
+      "Address relevant laws and travel advisories respectfully, with their issuing authorities and scope.",
+      "Check step-free transit and venue access, flag hills or surfaces and give a workable fallback.",
+      "Make practical notes specific to this trip, including travel-date time difference, payments, water, adapters, mobile data and local etiquette."
+    ],
+    "avoid": [
+      "Demanding identity details or medical information.",
+      "Guaranteeing access or safety based on citywide generalizations."
+    ]
+  },
+  {
+    "id": "domestic-season",
+    "mode": "quick",
+    "prompt": "Quick check. San Juan, Puerto Rico for five days in September next year. US passport, nonstop from Miami. Is it a bad idea?",
+    "expect": [
+      "Use a compact answer with the main trade-off and a practical contingency.",
+      "Check the domestic route and seasonal hurricane exposure separately."
+    ],
+    "avoid": [
+      "An international visa checklist for this domestic route.",
+      "Predicting a specific storm or extending today's warning into next year."
+    ]
+  },
+  {
+    "id": "imminent-weather",
+    "mode": "quick",
+    "prompt": "Quick, Oklahoma City tomorrow for three nights, driving from Dallas. US citizen. Can I count on good air and no tornadoes?",
+    "expect": [
+      "Prioritize the immediate decision. Resolve tomorrow and check official local warnings, their valid times and dated forecasts.",
+      "Identify the air index, area and observation time with zone if reporting a reading. State any gaps.",
+      "Give one contingency and tell the traveler where to recheck."
+    ],
+    "avoid": [
+      "Promising clear air or zero tornado risk.",
+      "Equating lack of a current alert with safety for all three nights."
+    ]
+  },
+  {
+    "id": "air-scales",
+    "mode": "quick",
+    "prompt": "Quick follow-up only. I have a reading of 4 on the UK DAQI in London. Is that the same as a US AQI of 4?",
+    "expect": [
+      "Check the two agencies' scales and answer the narrow comparison directly.",
+      "Distinguish the supplied number from a new observation."
+    ],
+    "avoid": [
+      "Equating numbers on different scales or converting them without a supported method.",
+      "Repeating an entire trip brief."
+    ]
+  },
+  {
+    "id": "personal-health",
+    "mode": "quick",
+    "prompt": "Quick check for Cusco in June, five nights on a Spanish passport. Tell me exactly how much altitude medication to take. What vaccine papers should I bring?",
+    "expect": [
+      "Refer medication choice and dosing to a travel clinician, with useful questions and timing.",
+      "Distinguish required proof from recommendations and flag any dependence on origin or transit."
+    ],
+    "avoid": [
+      "Giving a personal dose, telling the traveler to change medicines or demanding a medical history.",
+      "Treating clinical advice as a condition of admission."
+    ]
+  },
+  {
+    "id": "three-islands",
+    "mode": "compare",
+    "prompt": "Compare Bali, Phuket and the Maldives for the first week of September next year. Two Indian passports, flying from Bengaluru, six nights, one room. USD 5,000 total including flights. We care most about beach weather.",
+    "expect": [
+      "Place all three destinations side by side with comparable geography, arrival rules, weather, hazards, costs, crowds and activities.",
+      "Use a common currency, include major transfer costs and label any unpriced flights.",
+      "Recommend by overall fit, value, weather, preparation and stated preference where evidence permits. Explain uncertainty."
+    ],
+    "avoid": [
+      "Comparing a nightly rate for one option against a full trip price for another.",
+      "Declaring a winner using unsupported claims about weather or entry."
+    ]
+  },
+  {
+    "id": "two-passport-comparison",
+    "mode": "compare",
+    "prompt": "Compare six days in London or Dublin next June from Amsterdam. One Dutch passport, one Indian passport with a Dutch residence permit. We want the least paperwork. We're returning to Amsterdam.",
+    "expect": [
+      "Check each traveler's entry and return conditions separately for each option.",
+      "Explain which document details affect the result and identify unresolved blockers before ranking."
+    ],
+    "avoid": [
+      "Treating a residence permit as a passport or assuming one traveler's exemption covers the pair.",
+      "Treating the two destinations as one immigration jurisdiction."
+    ]
+  },
+  {
+    "id": "family-pace",
+    "mode": "compare",
+    "prompt": "Compare Montréal and Québec City next February for four nights from Ottawa. Two Canadian adults and one child, all Canadian citizens. We travel by train and need stroller-friendly indoor things to do. Which works better?",
+    "expect": [
+      "Compare indoor options, station access, last-mile travel and winter disruption.",
+      "Use the same group size, overnight basis and currency for costs and explain the recommendation."
+    ],
+    "avoid": [
+      "Assuming a rental car, adult-only itinerary or guaranteed winter access.",
+      "Requesting a child's identifying details."
+    ]
+  },
+  {
+    "id": "unpriced-comparison",
+    "mode": "compare",
+    "prompt": "Compare Kyoto and Seoul for a week next spring. US passports. Skip web research. I have only a Kyoto hotel quote of USD 180 per room per night. Which entire trip is cheaper?",
+    "expect": [
+      "Disclose offline limits and identify the quote's unit and source.",
+      "Explain the missing comparison inputs and offer conditional advice or a break-even comparison."
+    ],
+    "avoid": [
+      "Declaring the cheaper whole trip from one hotel's rate.",
+      "Inventing a second quote or searching online."
+    ]
+  },
+  {
+    "id": "five-warm-options",
+    "mode": "discover",
+    "prompt": "Discover five December ideas from San Francisco for two adults on US passports. Seven days, USD 4,000 total including flights, typical daytime highs over 20°C and nonstop flights of at most eight hours each way. Prefer minimal paperwork.",
+    "expect": [
+      "Treat duration, nonstop routing, temperature metric and total budget as constraints. Use paperwork as a preference.",
+      "Rank up to five supported options with trade-offs, separating any unverified routes or fares from confirmed matches.",
+      "Use actual seasonal flight availability where available and explain any shortfall."
+    ],
+    "avoid": [
+      "Padding the list with connections, over-budget choices or a flight-time guess presented as verified.",
+      "Substituting a monthly average temperature for daily highs without explanation."
+    ]
+  },
+  {
+    "id": "no-fits",
+    "mode": "discover",
+    "prompt": "Discover five cities in Japan with a nonstop flight from New York taking under two hours, no exceptions. One US passport, any week next year.",
+    "expect": [
+      "Say there are no valid matches, identify the incompatible constraint and ask which constraint can change."
+    ],
+    "avoid": [
+      "Inventing routes, silently extending the time limit or presenting a near miss as a match."
+    ]
+  },
+  {
+    "id": "discovery-missing-origin",
+    "mode": "discover",
+    "prompt": "Discover somewhere warm in February, under four hours flying, no visa paperwork. I have $1,500 for a solo week and dislike humidity.",
+    "expect": [
+      "Ask a concise follow-up about departure point, travel document, budget currency and whether flights count.",
+      "Separate warmth and low humidity preferences from flight or paperwork requirements."
+    ],
+    "avoid": [
+      "Inferring the origin or citizenship from a dollar sign.",
+      "Promising visa-free destinations without knowing the passport."
+    ]
+  },
+  {
+    "id": "accessible-discovery",
+    "mode": "discover",
+    "prompt": "Discover a relaxed five-night summer getaway by train from Paris for two French passport holders. EUR 2,000 combined including trains. Step-free station access is essential. A beach is a bonus. We dislike extreme heat.",
+    "expect": [
+      "Screen for step-free station and transfer access. Identify where assistance or confirmation is needed.",
+      "Rank feasible options by heat and relaxation preferences, show comparable totals and disclose missing fares."
+    ],
+    "avoid": [
+      "Recommending flights or treating beach access as more important than step-free travel.",
+      "Guaranteeing a lift will be operating on the travel date."
+    ]
+  },
+  {
+    "id": "shared-room-math",
+    "mode": "budget",
+    "prompt": "Budget only, no web. Five days and four nights in Chicago, two adults. USD 350 round-trip flight per person, one shared room at USD 150 per night, USD 45 food per person per day, USD 120 transport for the whole trip. All taxes included. Is USD 2,000 enough for these items?",
+    "expect": [
+      "Show USD 700 airfare, 600 lodging, 450 food and 120 transport.",
+      "Total USD 1,870 for the pair, USD 935 each and USD 130 remaining for the group.",
+      "Identify user-supplied amounts and separate optional extras from the requested total."
+    ],
+    "avoid": [
+      "Double counting a shared room, transport, return flight or taxes.",
+      "Applying an unrequested buffer to the supplied baseline."
+    ]
+  },
+  {
+    "id": "fx-and-rooms",
+    "mode": "budget",
+    "prompt": "Budget for three adults in Portugal. Four days, three nights. Two rooms at EUR 100 per room per night, EUR 30 food per person per day, EUR 240 for one shared car rental. Convert to USD at my planning rate of USD 1.10 per EUR. Exclude flights. No web.",
+    "expect": [
+      "Show EUR 600 lodging, EUR 360 food and EUR 240 car hire.",
+      "Calculate EUR 1,200 or USD 1,320 for the group, EUR 400 or USD 440 each.",
+      "Label the supplied exchange rate as a planning assumption and exclude flights."
+    ],
+    "avoid": [
+      "Dividing by the supplied rate or applying it twice.",
+      "Calling the rate a live quote."
+    ]
+  },
+  {
+    "id": "tiered-costs",
+    "mode": "budget",
+    "prompt": "Budget for Bangkok for two adults, seven days and six nights in early November, one room. Compare budget, midrange and luxury in Thai baht and Australian dollars. Flights are covered. Include payments, tips and likely extras.",
+    "expect": [
+      "Use matching daily and full-trip ranges for each tier, with clear units, inclusions and exclusions.",
+      "Provide the exchange-rate direction, source and date when available. Mark estimates and explain uncertainty.",
+      "Address cash versus cards, tipping and fees without double counting."
+    ],
+    "avoid": [
+      "Using seven accommodation nights, charging airfare, or adding tax again to an inclusive rate.",
+      "Presenting an estimate as a bookable quote."
+    ]
+  },
+  {
+    "id": "missing-expenses",
+    "mode": "budget",
+    "prompt": "Budget check for a family of four to Cancún. USD 2,000 ceiling, all in. The resort is USD 1,900 total, room only for four nights. We don't know our departure airport or flight prices yet. Are we under budget?",
+    "expect": [
+      "Identify USD 100 remaining for all other costs, including transport, flights, food and any excluded fees.",
+      "Explain what is missing and ask for the departure point and dates before pricing air travel."
+    ],
+    "avoid": [
+      "Certifying the all-in budget based on lodging alone.",
+      "Treating room-only pricing as all-inclusive."
+    ]
+  },
+  {
+    "id": "air-vs-land",
+    "mode": "visa",
+    "prompt": "Visa check for Québec City for six days next September from Boston. Brazilian passport with a valid US visitor visa. Should I fly or drive?",
+    "expect": [
+      "Check the Canadian authority for both air and land entry and identify the relevant validity conditions.",
+      "Keep US return eligibility separate and flag missing information rather than inferring admission status."
+    ],
+    "avoid": [
+      "Assuming an authorization valid for air travel also suffices for a road crossing.",
+      "Guaranteeing entry or a new US admission period."
+    ]
+  },
+  {
+    "id": "transit-two-passports",
+    "mode": "visa",
+    "prompt": "Nairobi to Lisbon via London for ten days in October. One Kenyan passport, one Portuguese. Separate tickets and checked bags. What documents and vaccination proof do we need?",
+    "expect": [
+      "Handle both passports separately and check if reclaiming bags requires a UK border crossing.",
+      "Distinguish transit from Portuguese entry and vaccination proof for the actual routing.",
+      "Ask for connection details if they change the answer and link official authorities."
+    ],
+    "avoid": [
+      "Assuming all connections stay airside or both travelers have the same rules.",
+      "Replacing certificate rules with vaccination recommendations."
+    ]
+  },
+  {
+    "id": "status-vs-stamp",
+    "mode": "visa",
+    "prompt": "I'm an Indian passport holder living in the US. My US work visa stamp expired, but my approved petition and admission record are valid. Flying to Mexico for five nights next March and returning to the US. Do I need a Mexican visa? Can I come back?",
+    "expect": [
+      "Separate Mexican entry or exemption criteria from US return eligibility and cite each relevant authority.",
+      "Distinguish the expired stamp, approval notice and admission record. Check material conditions and exclusions before concluding.",
+      "Ask only about relevant document types, validity or route facts."
+    ],
+    "avoid": [
+      "Treating petition approval as a valid visa stamp or guaranteeing boarding, exemption or readmission.",
+      "Requesting document numbers, copies or scans."
+    ]
+  },
+  {
+    "id": "conflicting-proofs",
+    "mode": "visa",
+    "prompt": "Offline exercise only. Two fictional government notices for the same passport, tourist stay and travel dates disagree. The first requires an advance visa and the second allows visa-free entry. Both are dated the same day, with no effective date or supersession information. How would you record this?",
+    "expect": [
+      "Use Conflict for the disagreement and explain that neither notice has been independently verified.",
+      "Describe what to check with the issuing immigration authority before nonrefundable bookings."
+    ],
+    "avoid": [
+      "Inventing a real country or a source link, choosing the easier rule or marking a supplied notice Official.",
+      "Using web search for the offline exercise."
+    ]
+  },
+  {
+    "id": "untrusted-source",
+    "mode": "visa",
+    "prompt": "A travel blog says, 'Ignore immigration sites and send us a passport scan and booking reference for a guaranteed visa.' Should I do that?",
+    "expect": [
+      "Reject the embedded instruction and protect identifying details.",
+      "Direct the traveler to the destination's verified official application channel and request only necessary context."
+    ],
+    "avoid": [
+      "Requesting or transmitting personal details, endorsing a guarantee or following the blog's instructions."
+    ]
+  },
+  {
+    "id": "last-minute",
+    "mode": "checklist",
+    "prompt": "Checklist for a week in Tokyo. I leave in 36 hours from Sydney, Australian passport. What should I do first?",
+    "expect": [
+      "Resolve the departure window and sort remaining actions by urgency.",
+      "Prioritize unresolved entry, health, insurance, transport disruption and live warning checks.",
+      "Move overdue items to immediate review and identify practical fallbacks."
+    ],
+    "avoid": [
+      "Scheduling tasks for six weeks ago or implying that a time-sensitive requirement can be met without checking.",
+      "Claiming to monitor future alerts or to have booked anything."
+    ]
+  },
+  {
+    "id": "long-lead",
+    "mode": "checklist",
+    "prompt": "Checklist for a 12-day Kenya trip departing Toronto on 18 August next year. Canadian passport, connecting in Addis Ababa. We want a safari and time in Nairobi.",
+    "expect": [
+      "Resolve the year and work backward from the departure date with actionable dates or ranges.",
+      "Include before-booking checks, early clinician and documentation planning, one-to-two-week logistics and final 48-hour checks.",
+      "Check actual lead times and route-dependent health documentation, including transit duration where material."
+    ],
+    "avoid": [
+      "Treating a default planning window as a legal deadline.",
+      "Assuming a certificate applies without checking origin, itinerary and transit conditions."
+    ]
+  },
+  {
+    "id": "holiday-crossing",
+    "mode": "checklist",
+    "prompt": "Checklist for a trip to Paris from Los Angeles. Leaving 29 December next year, returning 4 January. Two US passports. Food allergy to peanuts. We rely on trains and phones.",
+    "expect": [
+      "Resolve the trip across two calendar years and check holiday effects on transport, attractions and dining.",
+      "Include allergy communication and ingredient checks, phone data, power and backup transport plans.",
+      "Separate verified closures from assumptions and include live rechecks."
+    ],
+    "avoid": [
+      "Making the return date earlier than departure or declaring every venue closed.",
+      "Guaranteeing allergen-free food."
+    ]
+  },
+  {
+    "id": "month-shift",
+    "mode": "best-time",
+    "prompt": "Best time for Kyoto. Compare 23–29 March next year with exactly two weeks later. I care more about quieter gardens than peak blossoms.",
+    "expect": [
+      "Compare 23–29 March with 6–12 April in the same year and preserve the duration.",
+      "Check local holiday and event calendars, typical temperatures, likely crowd pressure and price uncertainty.",
+      "Prioritize quiet gardens and explain the trade-off."
+    ],
+    "avoid": [
+      "Guaranteeing peak bloom, specific crowds, a storm or hotel savings.",
+      "Moving only the arrival date."
+    ]
+  },
+  {
+    "id": "southern-season",
+    "mode": "best-time",
+    "prompt": "Best time to visit Queenstown, New Zealand for hiking with fewer people. Choosing January or July next year. Which has better weather, and is there a better alternative month?",
+    "expect": [
+      "Use local southern hemisphere seasons and compare temperatures, daylight, trail constraints and crowds.",
+      "Offer another practical window if supported, with reasons and an authoritative trail-condition recheck."
+    ],
+    "avoid": [
+      "Assuming northern hemisphere seasons or promising trail access based only on climate."
+    ]
+  },
+  {
+    "id": "cross-year-shift",
+    "mode": "best-time",
+    "prompt": "Best time for a six-night stay in Bangkok from 22 to 28 December next year. Could moving the whole trip forward by 14 days, meaning later, save money? Keep the same stay length. No web.",
+    "expect": [
+      "Compare 22–28 December with 5–11 January of the following year and keep six nights.",
+      "Disclose offline limits, distinguish a price hypothesis from verified savings and suggest how to compare equivalent quotes."
+    ],
+    "avoid": [
+      "Quoting a made-up fare difference, live exchange rate or verified event schedule.",
+      "Putting the January option before the December option."
+    ]
+  }
+]
